@@ -1,0 +1,30 @@
+import tkinter as tk
+
+def add_task():
+    task = entry.get()
+    if task != "":
+        listbox.insert(tk.END, task)
+        entry.delete(0, tk.END)
+
+def delete_task():
+    selected = listbox.curselection()
+    if selected:
+        listbox.delete(selected[0])
+
+root = tk.Tk()
+root.title("To-Do List")
+root.geometry("300x400")
+
+entry = tk.Entry(root, font=("Consolas", 14))
+entry.pack(pady=10)
+
+add_btn = tk.Button(root, text="Add Task", font=("Consolas", 12), command=add_task)
+add_btn.pack(pady=5)
+
+delete_btn = tk.Button(root, text="Delete Task", font=("Consolas", 12), command=delete_task)
+delete_btn.pack(pady=5)
+
+listbox = tk.Listbox(root, font=("Consolas", 14))
+listbox.pack(pady=10, fill=tk.BOTH, expand=True)
+
+root.mainloop()
